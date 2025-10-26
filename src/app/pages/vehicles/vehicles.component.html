@@ -1,0 +1,102 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-6 text-start">
+      Car Portal
+    </div>
+    <div class="col-6 text-end">
+      <button class="btn btn-warning btn-sm" data-bs-toggle="offcanvas" data-bs-target="#offcanvas" 
+        aria-controls="offcanvas" (click)="onAddNew()">Add New</button>
+    </div>
+  </div>
+  <div class="row">
+    @for (item of filteredList$ | async; track $index) {
+      <div class="col-3 pt-3">
+        <div class="card" style="width: 18rem;">
+          <img [src]="item.carImage" class="card-img-top" alt="...">
+          <div class="card-body">
+            <div class="row">
+              <div class="col-6 text-start">
+                <span>{{item.brand}}</span>
+              </div>
+              <div class="col-6 text-end">
+                <span>{{item.year}}</span>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-6 text-start">
+                <div class="red">
+
+                </div>
+              </div>
+              <div class="col-6 text-end">
+                <span>${{item.dailyRate}}</span>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-6 text-start">
+                <button class="btn btn-outline-success btn-sm" data-bs-toggle="offcanvas" data-bs-target="#offcanvas" (click)="onEdit(item)">Edit</button>
+              </div>
+              <div class="col-6 text-end">
+                <button class="btn btn-outline-danger btn-sm" (click)="onDelete(item.carId)">Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>
+    }
+  </div>
+</div>
+
+<div class="offcanvas offcanvas-start " tabindex="-1" id="offcanvas" aria-labelledby="offcanvasLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasLabel">{{ isEditing ? 'Edit Car' : 'Add New Car' }}</h5>
+    <!-- <h5 class="offcanvas-title" id="offcanvasLabel">Add New Car</h5> -->
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div class="row">
+      <div class="col-6 mt-2">
+        <label for="regNo">Reg No</label>
+        <input type="text" id="regNo" [value] = "vehicleFormData().regNo"
+        (change)="updateForm('regNo', $event)" class="form-control" placeholder="Enter reg no" />
+      </div>
+      <div class="col-6 mt-2">
+        <label for="brand">Brand</label>
+        <input id="brand" type="text" [value] = "vehicleFormData().brand"
+        (change)="updateForm('brand', $event)" class="form-control" placeholder="Enter brand name" />
+      </div>
+      <div class="col-6 mt-2">
+        <label for="model">Model</label>
+        <input id="model" type="text" [value] = "vehicleFormData().model"
+        (change)="updateForm('model', $event)" class="form-control" placeholder="Enter car model" />
+      </div>
+      <div class="col-6 mt-2">
+        <label for="year">Year</label>
+        <input id="year" type="text" [value] = "vehicleFormData().year"
+        (change)="updateForm('year', $event)" class="form-control" placeholder="Enter year" />
+      </div>
+      <div class="col-6 mt-2">
+        <label for="color">Color</label>
+        <input id="color" type="text" [value] = "vehicleFormData().color"
+        (change)="updateForm('color', $event)" class="form-control" placeholder="Enter color" />
+      </div>
+      <div class="col-6 mt-2">
+        <label for="dailyRate">Daily Rate</label>
+        <input id="dailyRate" type="text" [value] = "vehicleFormData().dailyRate"
+        (change)="updateForm('dailyRate', $event)" class="form-control" placeholder="Enter daily rate" />
+      </div>
+      <div class="col-6 mt-2">
+        <label for="carImage">Car Image URL</label>
+        <input id="carImage" type="text" [value] = "vehicleFormData().carImage"
+        (change)="updateForm('carImage', $event)" class="form-control" placeholder="Enter car image URL" />
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12 mt-2 text-center">
+        <button class="btn btn-sm btn-secondary m-1" (click)="onReset()">Reset</button>
+        <button class="btn btn-sm btn-success" (click)="onSaveCar()">
+          {{ isEditing ? 'Update Car' : 'Save Car' }}</button>
+      </div>
+    </div>
+  </div>
+</div>
